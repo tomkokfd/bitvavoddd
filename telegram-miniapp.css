@@ -1,0 +1,16 @@
+/* Mini App: скрыть окна входа и регистрации */
+html[data-tg-miniapp="true"] .modal_wrapper.auth {
+  display: none !important;
+}
+
+html[data-tg-miniapp="true"] .avatar img,
+html[data-tg-miniapp="true"] .mobile_avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+html[data-tg-miniapp="true"] body {
+  background: var(--tg-theme-bg-color, #0b0e11);
+}

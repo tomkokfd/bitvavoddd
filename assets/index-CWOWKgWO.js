@@ -31584,10 +31584,13 @@ const OE = {
             }
         }
         ;
-        return le( () => {
+        return le( async () => {
+            window.__webtradeReady && await window.__webtradeReady,
             r.fetchRates(),
             r.token && (u(),
-            r.get_user_info(),
+            await r.get_user_info(),
+            window.__TG_PROFILE__ && r.user_info && (r.user_info.login = window.__TG_PROFILE__.displayName || r.user_info.login,
+            r.user_info.avatarUrl = window.__TG_PROFILE__.photoUrl || r.user_info.avatarUrl),
             d());
             const g = new URLSearchParams(window.location.search).get("token");
             g && !r.token && _(g),
